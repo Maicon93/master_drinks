@@ -1,0 +1,233 @@
+:root {
+  --admin-surface: #fff;
+  --admin-background: #f6f4f1;
+  --admin-line: #e2ddd6;
+  --admin-text: #1f1b18;
+  --admin-muted: #665d55;
+  --admin-placeholder: #8f867d;
+  /* Every form control shares these, whether it comes from Quasar or not. */
+  --admin-control-height: 2.5rem;
+  --admin-control-radius: 8px;
+  --admin-control-font: 0.875rem;
+  --admin-control-line: #d5cdc3;
+  --admin-control-line-hover: #a89e93;
+  --admin-focus-ring: 0 0 0 3px rgb(138 106 60 / 28%);
+}
+
+body {
+  background: var(--admin-background);
+  color: var(--admin-text);
+  font-family: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.admin-subtitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.admin-muted {
+  color: var(--admin-muted);
+}
+
+.admin-card.q-card {
+  border: 1px solid var(--admin-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.admin-page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0 1rem 2rem;
+}
+
+.admin-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.admin-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Groups of fields inside a panel. */
+.admin-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  padding-block: 1.25rem;
+}
+
+.admin-section + .admin-section {
+  border-top: 1px solid var(--admin-line);
+}
+
+.admin-section__heading {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.admin-section--danger {
+  justify-items: start;
+  padding-block: 0.75rem;
+}
+
+.admin-section--danger > .q-btn {
+  margin-left: -1rem;
+}
+
+.admin-hint {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: #ece6dd;
+  color: #4b423a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.admin-badge--warning {
+  background: #fbf0d9;
+  color: #5c3c00;
+}
+
+/* Small button that inserts or fills something in. */
+.admin-chip.q-btn {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: #f0ebe4;
+  font-size: 0.8125rem;
+}
+
+/* Safari loses a tap that starts on the loading icon while it fades away: the button itself must get it. */
+.q-btn > .absolute-full {
+  pointer-events: none;
+}
+
+.admin-warning {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fbf0d9;
+  color: #5c3c00;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 700px) {
+  .admin-page {
+    padding-inline: 1.75rem;
+  }
+}
+
+/* Money and dates line up in columns. */
+.admin-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact Quasar fields, with the label outside. */
+.q-field--dense .q-field__control,
+.q-field--dense .q-field__marginal {
+  height: var(--admin-control-height);
+  min-height: var(--admin-control-height);
+}
+
+.q-field--outlined .q-field__control {
+  padding-inline: 0.75rem;
+  border-radius: var(--admin-control-radius);
+  background: var(--admin-surface);
+  transition: box-shadow 0.15s;
+}
+
+.q-field--outlined .q-field__control::before {
+  border-color: var(--admin-control-line);
+}
+
+.q-field--outlined .q-field__control:hover::before {
+  border-color: var(--admin-control-line-hover);
+}
+
+.q-field--outlined.q-field--highlighted .q-field__control {
+  box-shadow: var(--admin-focus-ring);
+}
+
+.q-field--outlined.q-field--highlighted .q-field__control::after {
+  border-width: 1px;
+}
+
+.q-field--dense .q-field__native,
+.q-field--dense .q-field__input {
+  color: var(--admin-text);
+  font-size: var(--admin-control-font);
+}
+
+.q-field__native::placeholder {
+  color: var(--admin-placeholder);
+  opacity: 1;
+}
+
+.q-field--dense .q-field__marginal {
+  color: var(--admin-muted);
+  font-size: 1.125rem;
+}
+
+.q-field--dense .q-field__append {
+  padding-left: 0.25rem;
+}
+
+.q-textarea.q-field--dense .q-field__control {
+  height: auto;
+  padding-block: 0.25rem;
+}
+
+.q-menu .q-item {
+  min-height: 2.25rem;
+  font-size: var(--admin-control-font);
+}
+
+.q-btn {
+  text-transform: none;
+}
+
+.q-btn--rectangle {
+  min-height: 2.5rem;
+  border-radius: var(--admin-control-radius);
+}
+
+.q-dialog-plugin.q-card {
+  border-radius: 12px;
+}
+
+/* iOS zooms in on fields with a font smaller than 16px. */
+@media (max-width: 699px) {
+  :root {
+    --admin-control-font: 1rem;
+  }
+}

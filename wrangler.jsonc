@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "master-drinks",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "master-drinks",
+      // Local only. Replace with the real id when the database is created on Cloudflare.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "server/database/migrations"
+    }
+  ],
+  "r2_buckets": [
+    // Signed contracts. Never expose this bucket: it is only read through the admin API.
+    { "binding": "DOCUMENTS", "bucket_name": "master-drinks-documents" },
+    // Images uploaded for the landing page, served to anyone by /media.
+    { "binding": "MEDIA", "bucket_name": "master-drinks-media" }
+  ]
+}

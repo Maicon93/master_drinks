@@ -1,15 +1,16 @@
 /*
- * Starts a development server for the browser tests, with a new database that has only the default content.
- * It must be a development server, because the admin is blocked in production builds.
+ * Starts a development server for the browser tests, with a new database that has only the default content and
+ * one user.
  */
 import { execFileSync, spawn } from 'node:child_process'
 import { rmSync } from 'node:fs'
-import { OUTPUT_FOLDER, PORT } from './server.ts'
+import { createUser } from '../../scripts/userAccounts.ts'
+import { mainUser, OUTPUT_FOLDER, PORT, STORAGE_FOLDER, target } from './server.ts'
 
-const storage = `${OUTPUT_FOLDER}/storage`
-rmSync(storage, { recursive: true, force: true })
-execFileSync('node_modules/.bin/wrangler', ['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', storage], { stdio: 'ignore' })
-execFileSync('node', ['scripts/seed-content.ts', storage], { stdio: 'inherit' })
+rmSync(STORAGE_FOLDER, { recursive: true, force: true })
+execFileSync('node_modules/.bin/wrangler', ['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', STORAGE_FOLDER], { stdio: 'ignore' })
+execFileSync('node', ['scripts/seed-content.ts', STORAGE_FOLDER], { stdio: 'inherit' })
+await createUser(target, mainUser.email, mainUser.password)
 
 const server = spawn('node_modules/.bin/nuxt', ['dev', '--port', String(PORT), '--host', 'localhost'], {
   stdio: 'inherit',

@@ -29,6 +29,13 @@
       "when": 1798153228181,
       "tag": "0003_drop_event_contact",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798260933480,
+      "tag": "0004_login",
+      "breakpoints": true
     }
   ]
 }

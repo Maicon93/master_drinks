@@ -21,17 +21,19 @@ Nuxt 4, Vue 3, TypeScript and pnpm.
 - `pnpm dev`: development server, with the admin at `/admin`
 - `pnpm db:add-samples` / `pnpm db:clear-samples`: add or remove a few made-up events
 - `pnpm db:generate`: write a migration after changing `server/database/schema.ts`
+- `pnpm user:create` / `pnpm user:reset-password`: add someone who may use the admin, or give them a new password, which ends their sessions. Both ask for the e-mail and the hidden password in the terminal. Add `--remote` for the database on Cloudflare, after `pnpm exec wrangler d1 migrations apply DB --remote`.
 - `pnpm typecheck`, `pnpm test`
-- `pnpm test:production`: build and check the result: the admin blocked and the landing page complete
-- `pnpm test:e2e`: browser tests of the landing page and the admin, in Chromium and WebKit, on a computer and on a phone. Install the browsers once with `pnpm exec playwright install chromium webkit`. Add `--project mobile-webkit` or part of a file name to run less, and see the last report with `pnpm exec playwright show-report .e2e/report`.
-- `pnpm build`, then `pnpm preview`: production build, where the admin is blocked
+- `pnpm test:production`: build and check the result: the login, the admin blocked without a session and the landing page complete
+- `pnpm test:e2e`: browser tests of the landing page and the admin, in Chromium and WebKit, on a computer and on a phone. Install the browsers once with `pnpm exec playwright install chromium webkit`. The two engines run at the same time. Add `webkit`, then `--project mobile-webkit` or part of a file name, to run less, and see the last report with `pnpm exec playwright show-report .e2e/webkit/report`.
+- `pnpm build`, then `pnpm preview`: production build. Its cookies need HTTPS, which Chrome does not ask for on `localhost` but Safari does
 
 Local data (clients, events, contracts, template, company data, site content and uploaded images) lives in `.wrangler/`, outside version control. **Deleting that folder erases it.**
 
 ## Browser tests
 
-- They live in `tests/e2e/` and start their own server on port 3105, with a new database in `.e2e/`. They never touch `.wrangler/` nor a server that is already running. `MASTER_DRINKS_WORKSPACE` in `nuxt.config.ts` is what keeps them apart.
+- They live in `tests/e2e/` and start a server for each engine, on ports 3105 and 3106, each with a new database in `.e2e/`. `tests/e2e/server.ts` defines them. They never touch `.wrangler/` nor a server that is already running. `MASTER_DRINKS_WORKSPACE` in `nuxt.config.ts` is what keeps them apart.
 - They check the address of the WhatsApp links and never open them: `support.ts` blocks and reports every request to another site, and any error in the page fails the test.
+- They start signed in as a made-up user. The tests of `login.spec.ts` create users of their own, so ending a session never affects the others.
 - Each test creates what it needs, with made-up data, and undoes changes of the content. When one finds a defect, fix the defect, not the test.
 
 ## Landing page content
@@ -51,8 +53,11 @@ Local data (clients, events, contracts, template, company data, site content and
 
 ## Admin rules
 
-- **Access**: `server/utils/adminAccess.ts` is the only place that decides who gets in. Without a real login it only allows this computer in local development, even with `nuxt dev --host`, and always blocks production builds. Plug the Cloudflare Access validation in there before publishing.
-- Every route in `server/api/admin/` uses `defineAdminHandler`; a test enforces it. Validate input with the schemas in `shared/schemas/`, which the forms share.
+- **Access**: `server/utils/adminAccess.ts` is the only place that decides who gets in, in development and in production: a valid session, and changes only from the site itself (`Origin`). Without one, pages lead to `/admin/login` and the API answers 401. There is no sign up: users are created from the terminal. Never add a default user or password.
+- **Sessions** (`server/utils/sessions.ts`): a random code in an `HttpOnly` cookie, and only its hash in the database. They last 30 days and each use renews them.
+- **Passwords** (`server/utils/password.ts`): at least 6 characters and no other rule. scrypt with the cost recommended by OWASP, stored with the hash. Signing in takes about 80 ms of CPU and a contract about 30 ms, measured on a computer, so production needs the paid plan of Workers: the free one allows 10 ms. Do not weaken the hash to fit.
+- **Wrong passwords** (`server/utils/loginAttempts.ts`): 5 for each e-mail and address, then a block of up to 15 minutes. It never blocks the owner elsewhere, and the answer never tells whether an e-mail exists.
+- Every route in `server/api/admin/` uses `defineAdminHandler`; a test enforces it. Only the login is `isPublic`. Validate input with the schemas in `shared/schemas/`, which the forms share.
 - Customer data and contracts never go to logs, public routes or public buckets. Contracts are only served by the admin API.
 - The user owns a bar and is not technical: plain words in every label, hint and error.
 - Money is whole cents. Event dates are `YYYY-MM-DD` text in Sao Paulo time: use `shared/utils/dates.ts` and never convert them through `Date` in local time.

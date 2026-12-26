@@ -41,7 +41,8 @@ export function useItemForm<Schema extends z.ZodType>({ schema, getValue, endpoi
     catch (error) {
       notifyError(error)
       // Something may have changed elsewhere: what is on the screen must not hide it.
-      refreshNuxtData()
+      // Without a session everything would fail to load, and take with it what was typed.
+      if ((error as { statusCode?: number }).statusCode !== 401) refreshNuxtData()
     }
     finally {
       isBusy.value = false

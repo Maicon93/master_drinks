@@ -37,7 +37,7 @@ export default defineNuxtConfig({
     prerender: { routes: generatedImageUrls },
   },
   hooks: {
-    // The dev server only fills in `x-forwarded-for` when it is missing, and the admin relies on it to refuse other devices.
+    // The dev server only fills in `x-forwarded-for` when it is missing, and the login counts wrong passwords by address.
     'listen': (server) => {
       server.prependListener('request', (request) => { delete request.headers['x-forwarded-for'] })
     },

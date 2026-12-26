@@ -4,7 +4,7 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 
 const texts: Record<number, { heading: string, description: string }> = {
-  403: { heading: 'Acesso bloqueado', description: 'A administração não está disponível neste endereço.' },
+  403: { heading: 'Acesso bloqueado', description: 'Você não tem acesso a este endereço.' },
   404: { heading: 'Página não encontrada', description: 'Este endereço não existe ou mudou de lugar.' },
 }
 const text = computed(() => texts[props.error.statusCode ?? 500]

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  symRoundedCalendarMonth, symRoundedDescription, symRoundedGroup, symRoundedHome, symRoundedInventory2, symRoundedLiquor, symRoundedOpenInNew, symRoundedWeb,
+  symRoundedAccountCircle, symRoundedCalendarMonth, symRoundedDescription, symRoundedGroup, symRoundedHome, symRoundedInventory2, symRoundedLiquor, symRoundedOpenInNew, symRoundedWeb,
 } from '@quasar/extras/material-symbols-rounded'
 
 useHead({
@@ -49,6 +49,9 @@ function isActive(to: string) {
         <a class="shell__link shell__link--site" href="/" target="_blank" rel="noopener" aria-label="Ver o site, abre em nova aba">
           <QIcon :name="symRoundedOpenInNew" size="22px" />Ver o site
         </a>
+        <NuxtLink to="/admin/account" class="shell__link shell__link--account" :class="{ 'shell__link--active': isActive('/admin/account') }" :aria-current="isActive('/admin/account') ? 'page' : undefined">
+          <QIcon :name="symRoundedAccountCircle" size="22px" />Conta
+        </NuxtLink>
       </nav>
     </aside>
     <main class="shell__main">
@@ -151,8 +154,9 @@ function isActive(to: string) {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 
-  /* The pages of the site have their own link to it. */
-  .shell__link--site {
+  /* The pages of the site have their own link to it, and the header of every page has the one of the account. */
+  .shell__link--site,
+  .shell__link--account {
     display: none;
   }
 

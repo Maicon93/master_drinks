@@ -10,11 +10,13 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest run --project unit",
     "test:production": "nuxt build && vitest run --project production",
-    "test:e2e": "playwright test",
+    "test:e2e": "node tests/e2e/run.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply DB --local && node scripts/seed-content.ts",
     "db:add-samples": "node scripts/sample-events.ts add",
     "db:clear-samples": "node scripts/sample-events.ts clear",
+    "user:create": "node scripts/user.ts create",
+    "user:reset-password": "node scripts/user.ts reset-password",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

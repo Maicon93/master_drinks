@@ -66,6 +66,31 @@ export const eventCosts = sqliteTable('event_costs', {
   position: integer('position').notNull(),
 }, table => [index('event_costs_event_index').on(table.eventId)])
 
+/** People who may use the admin. They are created from the terminal, never by the site. */
+export const users = sqliteTable('users', {
+  id: text('id').primaryKey(),
+  /** Lowercase. */
+  email: text('email').notNull().unique(),
+  /** Written by `server/utils/password.ts`, with its salt and cost. */
+  passwordHash: text('password_hash').notNull(),
+  ...timestamps,
+})
+
+export const sessions = sqliteTable('sessions', {
+  /** Hash of the code in the cookie, so reading the database is not enough to get in. */
+  tokenHash: text('token_hash').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+})
+
+/** Password attempts in the current period. */
+export const loginAttempts = sqliteTable('login_attempts', {
+  /** Hash of what is being limited, such as the e-mail and the address of who is trying. */
+  key: text('key').primaryKey(),
+  count: integer('count').notNull(),
+  expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+})
+
 /** Documents edited as a whole, such as the contract template and the texts of each part of the site. */
 export const settings = sqliteTable('settings', {
   key: text('key').primaryKey(),

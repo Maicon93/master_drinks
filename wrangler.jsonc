@@ -4,6 +4,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "send_metrics": false,
+  // Keeps the logs of the server, shown in the Cloudflare dashboard.
+  "observability": { "enabled": true },
   // The site answers only at its own domain.
   "workers_dev": false,
   "preview_urls": false,

@@ -7,6 +7,7 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "preview": "wrangler dev .output/server/index.mjs --assets .output/public",
+    "deploy": "nuxt build && wrangler deploy .output/server/index.mjs --assets .output/public",
     "typecheck": "nuxt typecheck",
     "test": "vitest run --project unit",
     "test:production": "nuxt build && vitest run --project production",

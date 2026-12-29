@@ -23,8 +23,8 @@ useSeoMeta({
   ogType: 'website',
   ogLocale: 'pt_BR',
   ogSiteName: siteName,
-  ogUrl: siteUrl ?? undefined,
-  ogImage: `${siteUrl ?? ''}/images/social-share.jpg`,
+  ogUrl: siteUrl,
+  ogImage: `${siteUrl}/images/social-share.jpg`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt: "Três drinks sobre um balcão escuro, ao lado do logo da Master Drink's",
@@ -32,7 +32,7 @@ useSeoMeta({
 })
 
 useHead({
-  link: siteUrl ? [{ rel: 'canonical', href: `${siteUrl}/` }] : [],
+  link: [{ rel: 'canonical', href: `${siteUrl}/` }],
 })
 </script>
 

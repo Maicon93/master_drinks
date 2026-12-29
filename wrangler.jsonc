@@ -8,8 +8,9 @@
     {
       "binding": "DB",
       "database_name": "master-drinks",
-      // Local only. Replace with the real id when the database is created on Cloudflare.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "0cb6e242-5924-4fb7-8d58-244769b4f431",
+      // Names the database on this computer. Changing it would leave the local data behind.
+      "preview_database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "server/database/migrations"
     }
   ],
